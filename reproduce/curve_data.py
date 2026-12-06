@@ -117,7 +117,10 @@ def half_attempt_cost(budget):
     # The stage-cost estimate used the all-cohort source-ready mass.
     p39 = budget["all_source_prefix_survival"][2]
     np.testing.assert_allclose([p25, p32], budget["all_source_prefix_survival"][:2])
-    attempt = 60 * (25 + 7*p25 + 7*p32) + p25*live[0] + p32*live[1:8].sum() + p39*live[8:].sum()
+    qubit_ticks = np.array([60]*39 + [0]*20)
+    qubit_ticks[budget["receiver_starts_at_tick"]-1:] += live
+    survival = [1.]*25 + [p25]*7 + [p32]*7 + [p39]*20
+    attempt = np.dot(qubit_ticks, survival)
     np.testing.assert_allclose(attempt, budget["expected_qubit_ticks_per_attempt"], rtol=1e-12)
     return attempt
 

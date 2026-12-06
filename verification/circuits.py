@@ -261,6 +261,10 @@ def eight_state():
     # Inject three legal X branches at distinct data-idle noise locations.
     prefix=stim.Circuit.from_file(folder/"choi_prefix.stim")
     assert circ[:len(prefix)]==prefix
+    bare_sites = set(np.asarray(cert["cores"]).ravel())
+    protected_sites = set(np.asarray(layout["cores"]).ravel())
+    assert len(bare_sites) == len(protected_sites) == 56
+    assert len(bare_sites & protected_sites) == 25
     protected=helper_preparations(circ[len(prefix):],layout["cores"])
     assert [len(protected[gate]) for gate in ("RX","R")] == [40,48]
     sites=set(map(int,np.asarray(layout["cores"][0])[np.flatnonzero(1^STEANE_CHECKS[0])]))
