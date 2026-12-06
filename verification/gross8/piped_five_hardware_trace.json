@@ -1,0 +1,18 @@
+{
+  "noisy": {
+    "equal_wire_histories": 480,
+    "suffix_quantum_and_noise_wire_events": 20152,
+    "identical_detectors_after_source": 360,
+    "identical_cultivation_ticks": 39,
+    "matched_terminal_read_indices": 144,
+    "matched_native_logical_frames": 16
+  },
+  "clean_escape": {
+    "equal_wire_histories": 480,
+    "suffix_quantum_and_noise_wire_events": 6296,
+    "identical_detectors_after_source": 360,
+    "identical_cultivation_ticks": 39,
+    "matched_terminal_read_indices": 144,
+    "matched_native_logical_frames": 16
+  }
+}

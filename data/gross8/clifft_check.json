@@ -1,0 +1,39 @@
+{
+  "replica_files": 1024,
+  "distinct_programs": 4,
+  "program_hashes": {
+    "((0, 1, 2, 3), 'minus', 0.001, 0.001)": "e3081cf5432d3fdcdc81d64b9ea532b1b239e126ad9958fd71aeaee2fe671f73",
+    "((0, 1, 2, 3), 'plus', 0.001, 0.001)": "91e71451fdc3412d9275cbb04064d1af0fde326519ab1d390b54949ca04fdb4d",
+    "((4, 5, 6, 7), 'minus', 0.001, 0.001)": "76f9aa887758e86477f074f3ae927223fa017ee1513c1d6f3398540227bc15fe",
+    "((4, 5, 6, 7), 'plus', 0.001, 0.001)": "9377bcd0fbc196d94d52f6f007ff3c01e418c6fd909b40e3cf9058c61002ef50"
+  },
+  "shots": 17179869184,
+  "accepted": 565010,
+  "wrong_lane_measurements": 4,
+  "lanes_per_run": 4,
+  "acceptance": 3.288791049271822e-05,
+  "accept_ci": [
+    3.2802212663349436e-05,
+    3.297377685766652e-05
+  ],
+  "experimental_marginal": 3.535582222872653e-06,
+  "conservative_ci95": [
+    1.6304251806369594e-08,
+    2.620478452332944e-05
+  ],
+  "per_lane": [
+    0.0,
+    1.4149678936461128e-05,
+    0.0,
+    7.071235627713587e-06,
+    0.0,
+    7.06374321880651e-06,
+    0.0,
+    0.0
+  ],
+  "phase_counts": [
+    "minus",
+    "plus"
+  ],
+  "seconds_single_core": 170447.28477723594
+}

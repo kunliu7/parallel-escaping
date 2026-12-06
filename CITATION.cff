@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript when using these circuits or data."
+title: "Parallel escape of cultivated magic states into quantum LDPC codes"
+type: software
+authors:
+  - family-names: Liu
+    given-names: Kun
+  - family-names: Xu
+    given-names: Shifan
+  - family-names: Ding
+    given-names: Yongshan
+repository-code: "https://github.com/kunliu7/parallel-escaping"
+version: paper-v1

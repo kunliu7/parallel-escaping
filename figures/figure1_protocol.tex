@@ -1,0 +1,210 @@
+% Standalone, two-column manuscript figure.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage[default]{sourcesanspro}
+\usetikzlibrary{arrows.meta,svg.path}
+
+\definecolor{ink}{HTML}{1B303C}
+\definecolor{muted}{HTML}{495B66}
+\definecolor{rulegray}{HTML}{D1DBDD}
+\definecolor{host}{HTML}{315B79}
+\definecolor{hostwash}{HTML}{F1F6F8}
+\definecolor{teal}{HTML}{107277}
+\definecolor{ochre}{HTML}{A75A20}
+
+\newcommand{\ketT}{\lvert T\rangle}
+\newcommand{\ketZero}{\lvert 0\rangle}
+
+% Seven vertices of a triangular Steane patch. Color follows a logical state.
+\newcommand{\steanepatch}[1]{%
+  \path[fill=#1!9] (-.43,-.23) -- (.43,-.23) -- (0,.47) -- cycle;
+  \draw[draw=#1,line width=.7pt,line join=round]
+    (-.43,-.23) -- (.43,-.23) -- (0,.47) -- cycle;
+  \draw[draw=#1!70,line width=.55pt]
+    (-.215,.12) -- (0,0) -- (.215,.12) (0,0) -- (0,-.23);
+  \foreach \p in {(-.43,-.23),(.43,-.23),(0,.47),(-.215,.12),
+                  (.215,.12),(0,-.23),(0,0)} \fill[#1] \p circle (1.05pt);
+}
+
+% The same array is used for both views. Each row is one Steane support.
+\newcommand{\datasites}{%
+  \foreach \r in {0,...,7} {
+    \ifnum\r=0 \def\dotcolor{teal}\else\def\dotcolor{muted!78}\fi
+    \foreach \c in {0,...,6} \fill[\dotcolor] (.292*\c,-.258*\r) circle (1.27pt);
+  }
+}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm,y=1cm,>=Stealth,
+  every node/.style={inner sep=0pt,text=ink,font=\sffamily\fontsize{10}{12}\selectfont},
+  title/.style={anchor=west,font=\sffamily\bfseries\fontsize{11.4}{13}\selectfont},
+  heading/.style={font=\sffamily\bfseries\fontsize{10.5}{12}\selectfont},
+  note/.style={text=muted,font=\sffamily\fontsize{9.2}{11}\selectfont},
+  state/.style={font=\fontsize{11}{12}\selectfont},
+  flow/.style={-{Stealth[length=4.8pt,width=4.5pt]},line width=1.05pt},
+  wire/.style={line width=.95pt},
+  register/.style={anchor=west,font=\sffamily\bfseries\fontsize{9.3}{11}\selectfont},
+  gate/.style={draw=ink,fill=white,rounded corners=1.5pt,line width=.75pt,
+               minimum height=.50cm,inner xsep=4pt}
+]
+\path[use as bounding box] (0,0) rectangle (17.6,-8.41);
+
+% (a) The seed and the larger patch encode the same single logical state.
+\node[title] (single) at (0,-.19) {(a)\enspace Single-state escape};
+\node[note,anchor=west] at ([xshift=6pt]single.east) {Gidney et al.};
+\begin{scope}[shift={(1.20,-2.03)},scale=1.45]\steanepatch{teal}\end{scope}
+\node[state,text=teal] at (2.39,-1.98) {$\ketT$};
+\draw[flow] (2.91,-1.98) -- (4.93,-1.98);
+\node[note,above=4pt] at (3.92,-1.98) {Escape};
+\node[note] at (1.48,-3.44) {2D color code};
+
+% X/Z tile supports of Gidney--Shutty--Jones, make_post_escape_matchable_code
+% (dcolor=3, dsurface=7), rotated to the orientation of their Fig. 11.
+\begin{scope}[shift={(5.46,-.95)},yscale=-1,
+  faceX/.style={fill=host!45,draw=host!70,line width=.24pt,line join=round},
+  faceZ/.style={fill=host!13,draw=host!70,line width=.24pt,line join=round}]
+  \path[faceZ] svg {M0,0 L 9.6,0 L 19.2,9.6 L 14.4,14.4 L 4.8,14.4 L 0,9.6 L 0,0 Z};
+  \path[faceX] svg {M4.8,14.4 L 14.4,14.4 L 19.2,19.2 L 19.2,28.8 L 9.6,28.8 L 4.8,24 L 4.8,14.4 Z};
+  \path[faceX] svg {M19.2,9.6 L 28.8,9.6 L 28.8,19.2 L 19.2,19.2 L 14.4,14.4 L 19.2,9.6 Z};
+  \path[faceX] svg {M-4.8,24 L 0,9.6 L 4.8,14.4 L 4.8,24 L -4.8,24 Z};
+  \path[faceZ] svg {M19.2,0 L 28.8,0 L 28.8,9.6 L 19.2,9.6 L 19.2,0 Z};
+  \path[faceX] svg {M-4.8,33.6 L 9.6,28.8 L 9.6,38.4 L 0,38.4 L -4.8,33.6 Z};
+  \path[faceX] svg {M28.8,0 L 38.4,0 L 38.4,9.6 L 28.8,9.6 L 28.8,0 Z};
+  \path[faceZ] svg {M-4.8,24 L 4.8,24 L 9.6,28.8 L -4.8,33.6 L -4.8,24 Z};
+  \path[faceZ] svg {M38.4,0 L 48,-0 L 48,9.6 L 38.4,9.6 L 38.4,0 Z};
+  \path[faceZ] svg {M28.8,9.6 L 38.4,9.6 L 38.4,19.2 L 28.8,19.2 L 28.8,9.6 Z};
+  \path[faceZ] svg {M19.2,19.2 L 28.8,19.2 L 28.8,28.8 L 19.2,28.8 L 19.2,19.2 Z};
+  \path[faceZ] svg {M9.6,28.8 L 19.2,28.8 L 19.2,38.4 L 9.6,38.4 L 9.6,28.8 Z};
+  \path[faceZ] svg {M0,38.4 L 9.6,38.4 L 9.6,48 L -0,48 L 0,38.4 Z};
+  \path[faceX] svg {M48,-0 L 57.6,0 L 57.6,9.6 L 48,9.6 L 48,-0 Z};
+  \path[faceX] svg {M38.4,9.6 L 48,9.6 L 48,19.2 L 38.4,19.2 L 38.4,9.6 Z};
+  \path[faceX] svg {M28.8,19.2 L 38.4,19.2 L 38.4,28.8 L 28.8,28.8 L 28.8,19.2 Z};
+  \path[faceX] svg {M19.2,28.8 L 28.8,28.8 L 28.8,38.4 L 19.2,38.4 L 19.2,28.8 Z};
+  \path[faceX] svg {M9.6,38.4 L 19.2,38.4 L 19.2,48 L 9.6,48 L 9.6,38.4 Z};
+  \path[faceX] svg {M-0,48 L 9.6,48 L 9.6,57.6 L 0,57.6 L -0,48 Z};
+  \path[faceZ] svg {M48,9.6 L 57.6,9.6 L 57.6,19.2 L 48,19.2 L 48,9.6 Z};
+  \path[faceZ] svg {M38.4,19.2 L 48,19.2 L 48,28.8 L 38.4,28.8 L 38.4,19.2 Z};
+  \path[faceZ] svg {M28.8,28.8 L 38.4,28.8 L 38.4,38.4 L 28.8,38.4 L 28.8,28.8 Z};
+  \path[faceZ] svg {M19.2,38.4 L 28.8,38.4 L 28.8,48 L 19.2,48 L 19.2,38.4 Z};
+  \path[faceZ] svg {M9.6,48 L 19.2,48 L 19.2,57.6 L 9.6,57.6 L 9.6,48 Z};
+  \path[faceX] svg {M48,19.2 L 57.6,19.2 L 57.6,28.8 L 48,28.8 L 48,19.2 Z};
+  \path[faceX] svg {M38.4,28.8 L 48,28.8 L 48,38.4 L 38.4,38.4 L 38.4,28.8 Z};
+  \path[faceX] svg {M28.8,38.4 L 38.4,38.4 L 38.4,48 L 28.8,48 L 28.8,38.4 Z};
+  \path[faceX] svg {M19.2,48 L 28.8,48 L 28.8,57.6 L 19.2,57.6 L 19.2,48 Z};
+  \path[faceZ] svg {M48,28.8 L 57.6,28.8 L 57.6,38.4 L 48,38.4 L 48,28.8 Z};
+  \path[faceZ] svg {M38.4,38.4 L 48,38.4 L 48,48 L 38.4,48 L 38.4,38.4 Z};
+  \path[faceZ] svg {M28.8,48 L 38.4,48 L 38.4,57.6 L 28.8,57.6 L 28.8,48 Z};
+  \path[faceX] svg {M48,38.4 L 57.6,38.4 L 57.6,48 L 48,48 L 48,38.4 Z};
+  \path[faceX] svg {M38.4,48 L 48,48 L 48,57.6 L 38.4,57.6 L 38.4,48 Z};
+  \path[faceZ] svg {M48,48 L 57.6,48 L 57.6,57.6 L 48,57.6 L 48,48 Z};
+  \path[faceX] svg {M9.6,0 L 19.2,0 L 19.2,9.6 L 9.6,0 Z};
+  \path[faceX] svg {M 9.6,0 C 9.6,-2.651 7.451,-4.8 4.8,-4.8 C 2.149,-4.8 0,-2.651 0,0 L 9.6,0 Z};
+  \path[faceZ] svg {M 0,9.6 C -2.73 13.49, -4.65 19.25, -4.8 24 C -2.07 20.11, -0.15 14.35, 0 9.6 Z};
+  \path[faceX] svg {M 28.8,0 C 28.8,-2.651 26.651,-4.8 24,-4.8 C 21.349,-4.8 19.2,-2.651 19.2,0 L 28.8,0 Z};
+  \path[faceZ] svg {M 4.8,14.4 C 2.149,14.4 0,16.549 0,19.2 C 0,21.851 2.149,24 4.8,24 L 4.8,14.4 Z};
+  \path[faceX] svg {M 48,0 C 48,-2.651 45.851,-4.8 43.2,-4.8 C 40.549,-4.8 38.4,-2.651 38.4,0 L 48,0 Z};
+  \path[faceZ] svg {M 14.4,14.4 C 14.88 16.8, 16.8 18.72, 19.2 19.2 C 18.72 16.8, 16.8 14.88, 14.4 14.4 Z};
+  \path[faceZ] svg {M -4.8,33.6 C -4.32 36, -2.4 37.92, 0 38.4 C -0.48 36, -2.4 34.08, -4.8 33.6 Z};
+  \path[faceZ] svg {M 0,48 C -2.651,48 -4.8,50.149 -4.8,52.8 C -4.8,55.451 -2.651,57.6 0,57.6 L 0,48 Z};
+  \path[faceZ] svg {M 57.6,9.6 C 60.251,9.6 62.4,7.451 62.4,4.8 C 62.4,2.149 60.251,0 57.6,0 L 57.6,9.6 Z};
+  \path[faceX] svg {M 9.6,57.6 C 9.6,60.251 11.749,62.4 14.4,62.4 C 17.051,62.4 19.2,60.251 19.2,57.6 L 9.6,57.6 Z};
+  \path[faceZ] svg {M 57.6,28.8 C 60.251,28.8 62.4,26.651 62.4,24 C 62.4,21.349 60.251,19.2 57.6,19.2 L 57.6,28.8 Z};
+  \path[faceX] svg {M 28.8,57.6 C 28.8,60.251 30.949,62.4 33.6,62.4 C 36.251,62.4 38.4,60.251 38.4,57.6 L 28.8,57.6 Z};
+  \path[faceZ] svg {M 57.6,48 C 60.251,48 62.4,45.851 62.4,43.2 C 62.4,40.549 60.251,38.4 57.6,38.4 L 57.6,48 Z};
+  \path[faceX] svg {M 48,57.6 C 48,60.251 50.149,62.4 52.8,62.4 C 55.451,62.4 57.6,60.251 57.6,57.6 L 48,57.6 Z};
+\end{scope}
+\node[state,text=teal] at (8.13,-1.98) {$\ketT$};
+\node[note] at (6.61,-3.44) {Surface-code patch};
+
+% (b) Repeat the visual convention of (a), with one shared destination.
+\begin{scope}[shift={(8.98,0)}]
+  \node[title] (parallel) at (0,-.19) {(b)\enspace Parallel escape};
+  \node[note,anchor=west] at ([xshift=6pt]parallel.east) {This work};
+  \node[heading] at (1.64,-.89) {High-fidelity T states};
+  \draw[host,fill=hostwash,rounded corners=4pt,line width=.9pt]
+    (3.86,-.70) rectangle (6.74,-3.29);
+  \node[heading,text=host] at (5.30,-1.02) {One qLDPC host};
+  \foreach \idx/\colour/\ysource/\ytarget in {1/teal/-1.63/-1.71,m/ochre/-2.98/-2.80} {
+    \begin{scope}[shift={(.85,\ysource)}]\steanepatch{\colour}\end{scope}
+    \node[state,text=\colour] at (1.90,\ysource) {$\ketT_{\idx}$};
+    \draw[flow,draw=\colour] (2.38,\ysource)
+      .. controls (3.05,\ysource) and (3.60,\ytarget) .. (4.70,\ytarget);
+    \node[state,text=\colour] at (5.46,\ytarget) {$\ketT_{\ell_{\idx}}$};
+  }
+  \node[note] at (1.90,-2.27) {$\vdots$};
+  \node[note] at (5.46,-2.22) {$\vdots$};
+  \draw[flow,draw=host] (6.74,-2.08) -- (8.51,-2.08);
+  \node[note,text=host,above=4pt] at (7.68,-2.08) {Computation};
+\end{scope}
+
+\draw[rulegray,line width=.55pt] (0,-3.82) -- (17.64,-3.82);
+\draw[rulegray,line width=.55pt] (8.59,-.03) -- (8.59,-3.55);
+\draw[rulegray,line width=.55pt] (8.59,-4.07) -- (8.59,-8.30);
+\node[title] at (0,-4.28) {(c)\enspace In-place code switching};
+\node[note,anchor=west] at (0,-4.76) {Same 56 data qubits};
+
+% (c) Source boundaries enclose one row apiece. After the change of checks
+% all 56 sites belong to one block. The colored row supports both logical Paulis.
+\begin{scope}[shift={(.55,-5.33)}]
+  \foreach \r in {0,...,7} {
+    \ifnum\r=0 \colorlet{rowcolor}{teal}\else\colorlet{rowcolor}{muted!55}\fi
+    \draw[draw=rowcolor,fill=rowcolor!6,line width=.48pt,rounded corners=2pt]
+      (-.15,-.258*\r+.102) rectangle (1.902,-.258*\r-.102);
+  }
+  \datasites
+\end{scope}
+\draw[flow,draw=ink] (2.77,-6.38) -- (5.47,-6.38);
+\node[align=center] at (4.12,-5.88) {Measure\\BB checks};
+\begin{scope}[shift={(5.93,-5.33)}]
+  \draw[draw=host,fill=hostwash,rounded corners=4pt,line width=.85pt]
+    (-.21,.20) rectangle (1.962,-2.006);
+  \fill[teal!15,rounded corners=2pt] (-.15,.102) rectangle (1.902,-.102);
+  \datasites
+\end{scope}
+\node[note,align=center] at (1.43,-7.85) {8 Steane blocks\\$[[7,1,3]]$ each};
+\node[note,align=center] at (6.81,-7.85) {1 self-dual BB block\\e.g., $[[56,8,6]]$};
+
+% (d) Horizontal registers for the m parallel source--target pairs.
+\begin{scope}[shift={(8.98,-4.16)}]
+\def\sourceY{-1.18}
+\def\hostY{-3.48}
+\node[title] at (0,-.12) {(d)\enspace Teleportation via homomorphic CNOTs};
+
+% Both slashes denote m logical wires. All m targets are in the same block.
+\draw[draw=host!45,fill=hostwash,rounded corners=4pt,line width=.55pt]
+  (0,-2.40) rectangle (8.66,-3.96);
+\node[register,text=teal] at (.15,-.68) {Sources};
+\node[register,text=host] at (.15,-2.62) {qLDPC host};
+\node[note,text=host,anchor=west] at (.15,-2.99) {e.g., Gross code};
+\node[anchor=west,text=teal] at (.15,\sourceY) {$\lvert T\rangle^{\otimes m}$};
+\node[anchor=west,text=host] at (.15,\hostY) {$\lvert 0\rangle^{\otimes m}$};
+\draw[wire,teal] (1.31,\sourceY) -- (5.05,\sourceY);
+\draw[wire,host,-{Stealth[length=4.4pt]}] (1.31,\hostY) -- (7.34,\hostY);
+\foreach \y/\colour/\labeloffset in {\sourceY/teal/.28,\hostY/host/-.25} {
+  \draw[wire,\colour] (1.95,\y-.115) -- (2.12,\y+.115);
+  \node[note,text=\colour] at (2.04,{\y+\labeloffset}) {$m$};
+}
+
+% The register gate implements the pairwise logical CNOTs j -> \ell_j.
+\draw[wire,ink] (2.56,\sourceY) -- (2.56,\hostY);
+\fill[ink] (2.56,\sourceY) circle (2.3pt);
+\draw[wire,ink,fill=hostwash] (2.56,\hostY) circle (.145);
+\draw[wire,ink] (2.415,\hostY) -- (2.705,\hostY)
+  (2.56,\hostY-.145) -- (2.56,\hostY+.145);
+\node[anchor=west] at (2.76,-1.83) {Homomorphic CNOT};
+
+% X readout is independent on each source. The m outcomes set the host frame.
+\node[gate,minimum width=.80cm] (measure) at (5.05,\sourceY) {$M_X$};
+\node[gate,minimum width=1.59cm] (frame) at (6.10,\hostY) {Pauli frame};
+\draw[draw=ink,double=white,double distance=.75pt,line width=.64pt,
+      -{Stealth[length=3.7pt]}] (measure.east) -| (frame.north);
+\node[note,anchor=west] at (6.25,-1.82) {$s_1,\ldots,s_m$};
+
+\node[text=teal] at (7.97,\hostY) {$\lvert T\rangle^{\otimes m}$};
+
+\end{scope}
+\end{tikzpicture}
+\end{document}

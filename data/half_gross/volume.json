@@ -1,0 +1,63 @@
+{
+  "p": 0.001,
+  "starts": "four independent Steane sources start synchronously",
+  "source_wires_per_patch": 15,
+  "source_checkpoint_ticks": [
+    25,
+    32,
+    39
+  ],
+  "receiver_starts_at_tick": 32,
+  "source_touch_at_tick": 40,
+  "end_tick": 59,
+  "receiver_qubit_ticks": 5075,
+  "receiver_wires_by_tick": [
+    144,
+    144,
+    144,
+    200,
+    256,
+    256,
+    256,
+    256,
+    284,
+    256,
+    200,
+    172,
+    172,
+    172,
+    170,
+    170,
+    170,
+    169,
+    169,
+    163,
+    144,
+    144,
+    144,
+    144,
+    144,
+    144,
+    144,
+    144
+  ],
+  "all_source_prefix_survival": [
+    0.45539029174638795,
+    0.38412432832758975,
+    0.2835776488581626
+  ],
+  "expected_qubit_ticks_per_attempt": 3468.520308319924,
+  "release": "Source-checkpoint early stops, receiver decision at the end. Immediate feedback; native gates; active wires; no buffer or routing.",
+  "policies": {
+    "soft": {
+      "fresh_A": 0.02149136889425836,
+      "mean_ppm": 2.884538240395244,
+      "active_qubit_ticks_per_delivered_T": 40347.82899807019
+    },
+    "full_hard": {
+      "fresh_A": 0.013464053020816958,
+      "mean_ppm": 1.9224949885927394,
+      "active_qubit_ticks_per_delivered_T": 64403.34687774174
+    }
+  }
+}

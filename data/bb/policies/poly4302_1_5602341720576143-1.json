@@ -1,0 +1,38 @@
+[
+  {
+    "bin": 0,
+    "words": 244,
+    "train_mean_ppm": 0.9387636807544234,
+    "retained_vs_hard": 1.0249787240760333
+  },
+  {
+    "bin": 1,
+    "words": 608,
+    "train_mean_ppm": 0.9319817739379491,
+    "retained_vs_hard": 1.059841817714769
+  },
+  {
+    "bin": 2,
+    "words": 1045,
+    "train_mean_ppm": 1.1596435842192452,
+    "retained_vs_hard": 1.1246297508710572
+  },
+  {
+    "bin": 3,
+    "words": 1488,
+    "train_mean_ppm": 2.5330412090029113,
+    "retained_vs_hard": 1.22427909765003
+  },
+  {
+    "bin": 4,
+    "words": 1688,
+    "train_mean_ppm": 4.791960813244722,
+    "retained_vs_hard": 1.352325565388652
+  },
+  {
+    "bin": 5,
+    "words": 2268,
+    "train_mean_ppm": 19.1638607357167,
+    "retained_vs_hard": 1.4983540832589102
+  }
+]

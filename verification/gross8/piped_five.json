@@ -1,0 +1,119 @@
+{
+  "stim_signatures": 15802,
+  "max_absolute_probability_error": 2.921274333544943e-15,
+  "physical_sites": 10792,
+  "frames": [
+    {
+      "lane": 0,
+      "pauli": "X",
+      "data": 0,
+      "shots": 64,
+      "expected_observable": 0
+    },
+    {
+      "lane": 0,
+      "pauli": "Z",
+      "data": 0,
+      "shots": 64,
+      "expected_observable": 1
+    },
+    {
+      "lane": 1,
+      "pauli": "X",
+      "data": 3,
+      "shots": 64,
+      "expected_observable": 0
+    },
+    {
+      "lane": 1,
+      "pauli": "Z",
+      "data": 0,
+      "shots": 64,
+      "expected_observable": 0
+    },
+    {
+      "lane": 2,
+      "pauli": "X",
+      "data": 1,
+      "shots": 64,
+      "expected_observable": 0
+    },
+    {
+      "lane": 2,
+      "pauli": "Z",
+      "data": 0,
+      "shots": 64,
+      "expected_observable": 1
+    },
+    {
+      "lane": 3,
+      "pauli": "X",
+      "data": 0,
+      "shots": 64,
+      "expected_observable": 0
+    },
+    {
+      "lane": 3,
+      "pauli": "Z",
+      "data": 2,
+      "shots": 64,
+      "expected_observable": 1
+    },
+    {
+      "lane": 4,
+      "pauli": "X",
+      "data": 0,
+      "shots": 64,
+      "expected_observable": 0
+    },
+    {
+      "lane": 4,
+      "pauli": "Z",
+      "data": 4,
+      "shots": 64,
+      "expected_observable": 1
+    },
+    {
+      "lane": 5,
+      "pauli": "X",
+      "data": 0,
+      "shots": 64,
+      "expected_observable": 0
+    },
+    {
+      "lane": 5,
+      "pauli": "Z",
+      "data": 0,
+      "shots": 64,
+      "expected_observable": 0
+    },
+    {
+      "lane": 6,
+      "pauli": "X",
+      "data": 0,
+      "shots": 64,
+      "expected_observable": 0
+    },
+    {
+      "lane": 6,
+      "pauli": "Z",
+      "data": 0,
+      "shots": 64,
+      "expected_observable": 0
+    },
+    {
+      "lane": 7,
+      "pauli": "X",
+      "data": 3,
+      "shots": 64,
+      "expected_observable": 0
+    },
+    {
+      "lane": 7,
+      "pauli": "Z",
+      "data": 0,
+      "shots": 64,
+      "expected_observable": 1
+    }
+  ]
+}

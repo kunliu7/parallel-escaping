@@ -1,0 +1,58 @@
+{
+  "noise": 0.001,
+  "ready_denominator": "all four Steane heralds passed",
+  "matched_target": 0.06,
+  "calibration": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "evaluation": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "shots": 16777216,
+  "categories": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "source_plan": "5f9e155f26bb8a4c9f0de809b5582b8003abb0df025beb661a7297f35d030bde",
+  "soft_template": "ca59971c643fc5426184638b48bb7673a6a06cfc0173d6fec4b259e0525bc732",
+  "sampler": "9b3a1ef1fba5d01f1cf1c74738455ea158555c1a50151d5fdee29ebad1aad68f",
+  "catalogue": "86157d3450931500764e73ca03537f8074d8ee6372eff324d7f7d8d13b566997",
+  "policy": "321d53aa51ed26fb7269ef6d0ba1d0bc42584fd46f72df860e9611cb1b093ab2",
+  "rule": "Open prefers zero public word. Closed prefers zero terminal record, then zero public word. Randomize ties independently."
+}

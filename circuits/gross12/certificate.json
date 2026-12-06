@@ -1,0 +1,46 @@
+{
+  "physical_parent": "b822a848faf8c7df7e64adc96718613fdb86b23ecac3897a3723da0d7c36f91a",
+  "logical_identity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "depth": 11,
+  "physical_instructions_identical": true,
+  "paired_terminal_decoder_identical_to_hard": true,
+  "physical_locations": 9601,
+  "physical_nonidentity_branches": 62931,
+  "public_patterns": 145,
+  "frame_equals_single_Gross_X": true,
+  "finite_channel_matches_physical_signatures": 16607,
+  "accepted_single_physical_branches": 19379,
+  "accepted_double_physical_branches_distinct_locations": 169706824,
+  "exact_checked_0_1_2_distinct_signature_records": 321185,
+  "conflicting_recoveries": 0,
+  "equal_signed_signature_pairs": "net zero, recovery zero; silent signatures reduce to the singleton check",
+  "distance": 3,
+  "three_fault_witness": {
+    "kind": "three physical MX result flips, equivalently Z immediately before MX",
+    "lane": 0,
+    "measurement_records": [
+      480,
+      493,
+      497
+    ],
+    "visible": 0,
+    "terminal": 0,
+    "logical_bits": [
+      1
+    ]
+  },
+  "actual_source_distance_scope": "ideal-input receiver; source and mixed faults in the finite-rate score"
+}

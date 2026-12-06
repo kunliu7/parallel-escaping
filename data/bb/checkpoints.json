@@ -1,0 +1,11 @@
+{
+  "shots": 8388608,
+  "seed_start": 72900,
+  "checkpoints": [
+    25,
+    32,
+    39
+  ],
+  "prefix7": 6891057,
+  "prefix8": 6604012
+}
