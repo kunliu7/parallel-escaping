@@ -59,4 +59,8 @@ Clifft runs the non-Clifford source and direct whole-factory checks. Stim evalua
 * `data/half_gross` and `data/gross12` hold stratified source histograms and receiver sufficient statistics. A receiver text file starts with proposal count, single-source herald probability, clear-sector reference loss, two sampler factors, and fallback count. Subsequent rows contain weighted accepted mass, joint loss and lane-wise excess losses. The analysis applies the stored prefactor and multiplies by the probability that all sources herald.
 * `data/gross8` holds the source histograms, verifier maps and one sparse receiver response per cohort. Each numeric NPZ has a key array and 33 response columns for the release mass and four Pauli alternatives on each of eight lanes. The estimator contracts these responses with the source laws, then combines the sixteen cohorts for the point and interval.
 
-The original cultivation input and its upstream attribution are documented in [THIRD_PARTY.md](THIRD_PARTY.md).
+## License
+
+The [MIT License](LICENSE) covers original PESC software and its accompanying software documentation, including the versions distributed at the manuscript tag [paper-v1](https://github.com/kunliu7/parallel-escaping/tree/paper-v1).
+
+The cultivation circuit distributed with Clifft and the portions embedded in the factory and assay circuits carry the Apache License 2.0. See [third-party sources and notices](THIRD_PARTY.md).
