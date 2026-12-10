@@ -67,6 +67,21 @@ def bb_job(n,i,shots,seed,work,out):
                     ".0015",out,data/f"policies/{model}-1.txt"],check=True,env=env)
 
 
+def bb56_hcnot_job(cohort, shots, seed, work, out):
+    plan = json.loads((ROOT/"data/bb56_hcnot/plan.json").read_text())
+    exe = compile_cpp(ROOT/"src/pesc/bb/sample.cc", work)
+    if seed is None:
+        seed = plan["first_seed"] + cohort
+    samples = work / "all-arms.txt"
+    subprocess.run([exe, ROOT/"circuits/bb56_hcnot", ROOT/"data/bb/prior.txt",
+                    ROOT/f"data/bb/sources/1_{cohort}.txt", str(shots), str(seed),
+                    str(plan["proposal"]), samples], check=True)
+    # The shared BB sampler writes the hard noisy and clean arms at rows 0 and 7.
+    rows = samples.read_text().splitlines(keepends=True)
+    assert len(rows) == 16
+    out.write_text(rows[0] + rows[7])
+
+
 def gross_channel(rate,dest):
     data=ROOT/"data/gross12"
     with gzip.open(ROOT/"circuits/gross12/receiver.stim.gz","rt") as inp:
@@ -100,7 +115,7 @@ def hcnot_job(case,i,rate,shots,seed,work,out):
     policy=work/"policy.txt"
     if half:
         flags=["-DHALF_GROSS","-DGROSS_SOFT_LANES=4"]
-        folder=data/("first_z_zero" if case=="half-hard" else "p1000")
+        folder=data/("first_z_zero" if case=="half-full-hard" else "p1000")
         shutil.copyfile(folder/"channel.txt",work/"channel.txt")
         expand(data/"recovery.txt.gz",work/"recovery.txt")
         if case=="half-boundary":
@@ -114,8 +129,11 @@ def hcnot_job(case,i,rate,shots,seed,work,out):
             base=2332410000
         else:
             shutil.copyfile(data/"catalogue.txt",work/"catalogue.txt")
-            shutil.copyfile(folder/"policies.txt",policy)
-            base=2373005011 if case=="half-hard" else 2372682001
+            if case == "half-hard":
+                policy.write_text("1\n1 0\n")
+            else:
+                shutil.copyfile(folder/"policies.txt",policy)
+            base=2373005011 if case=="half-full-hard" else 2372682001
         mode="integrate"
     else:
         folder=work/"paired"
@@ -162,7 +180,7 @@ def gross8_job(i,shots,seed,work,out):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    choices=[*(f"bb{n}" for n in MODELS),"half-soft","half-hard","half-boundary","gross12","gross8"]
+    choices=[*(f"bb{n}" for n in MODELS),"bb56-hcnot","half-soft","half-hard","half-full-hard","half-boundary","gross12","gross8"]
     parser.add_argument("case",choices=choices)
     parser.add_argument("--cohort",type=int,default=0)
     parser.add_argument("--rate-ppm",type=int,choices=(100,200,500,1000),default=1000)
@@ -176,14 +194,16 @@ def main():
     if c.startswith("half"):groups=[*range(16),*range(17,25)]
     if args.cohort not in groups:parser.error("Unknown cohort.")
     power=26 if c.startswith("bb") or c=="gross12" and args.rate_ppm==1000 else {
-        "half-soft":22,"half-hard":24,"half-boundary":24,"gross8":25,"gross12":23}.get(c)
+        "half-soft":22,"half-hard":22,"half-full-hard":24,"half-boundary":24,"gross8":25,"gross12":23}.get(c)
     n=2**power if args.shots is None else args.shots
     if n<1:parser.error("Shot count must be positive.")
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=args.output.parent) as path:
         work=Path(path).resolve()
         result=work/"result"
-        if c.startswith("bb"):bb_job(int(c[2:]),args.cohort,n,args.seed,work,result)
+        if c == "bb56-hcnot":
+            bb56_hcnot_job(args.cohort, n, args.seed, work, result)
+        elif c.startswith("bb"):bb_job(int(c[2:]),args.cohort,n,args.seed,work,result)
         elif c=="gross8":gross8_job(args.cohort,n,args.seed,work,result)
         else:hcnot_job(c,args.cohort,args.rate_ppm,n,args.seed,work,result)
         result.replace(args.output)

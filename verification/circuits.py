@@ -142,6 +142,12 @@ def hcnot(name):
     if m==4:
         conflicts,_=recoverable(soft,[c<<42 for c in columns])
         assert {hex(w) for w in conflicts}=={w for w,_ in read(folder/"soft_audit.json")["words_with_conflict"]}
+        hard = HalfGrossPolicy()
+        assert hard.allowed == {0} and hard.release(0, 0)
+        assert not hard.release(1, 0) and not hard.release(0, 1 << 36)
+        # An initial Z readout flip also changes the inter-round difference.
+        canceled = (1 << 78) | 1
+        assert hard.release(0, canceled) and not HalfGrossPolicy(None).release(0, canceled)
         policy=HalfGrossPolicy(58)
         assert columns-{w>>42 for w in conflicts}==policy.allowed
     else:

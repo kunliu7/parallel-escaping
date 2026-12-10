@@ -68,7 +68,7 @@ def bb_curves():
     return rows
 
 
-def hg_masses(folder, cohorts, per_word):
+def hg_masses(folder, cohorts):
     """Return each cohort's fresh herald, accepted mass and average marginal loss mass."""
     result = []
     for i in cohorts:
@@ -76,13 +76,9 @@ def hg_masses(folder, cohorts, per_word):
         INPUTS.add(path)
         shots, herald, source_ref, _, pref, fallback = np.loadtxt(path, max_rows=1)
         raw = np.loadtxt(path, skiprows=1)
-        if per_word:
-            assert raw.shape == (59, 6) and shots == 2**22
-            np.testing.assert_allclose(raw[0], raw[1:].sum(axis=0), rtol=1e-8, atol=1e-11)
-            raw = raw[1:]
-        else:
-            assert raw.shape == (2, 6) and shots == 2**24
-            raw = raw[1:]  # all-checks-zero arm
+        assert raw.shape == (59, 6) and shots == 2**22
+        np.testing.assert_allclose(raw[0], raw[1:].sum(axis=0), rtol=1e-8, atol=1e-11)
+        raw = raw[1:]
         assert fallback == 0
         accepted = raw[:, 0]
         loss = accepted*source_ref + raw[:, 2:].mean(axis=1)
@@ -131,46 +127,40 @@ def hg_curves():
     cohorts = train + test
     assert len(train) == 8 and len(test) == 16 and len(set(cohorts)) == 24
     assert cohorts == metadata(OPS / "p1000/plan.json")["cohorts"]
-    assert cohorts == metadata(OPS / "first_z_zero/plan.json")["cohorts"]
     budget = metadata(OPS / "volume.json")
     attempt = half_attempt_cost(budget)
-    soft = hg_masses(OPS / "p1000", cohorts, per_word=True)
-    hard = hg_masses(OPS / "first_z_zero", cohorts, per_word=False)
+    soft = hg_masses(OPS / "p1000", cohorts)
     words = metadata(HALF / "model.json")["words"]
     assert len(words) == len(set(words)) == 58 and words[0] == 0
 
-    # At release the controller only looks up the physical word. Freeze the ordering on
-    # separate training cohorts; equality accepts the whole tied group.
+    # Pin the zero post-hCNOT host Z syndrome (word 0) as the hard postselection
+    # endpoint, then rank the remaining 57 nonzero words on the separate training
+    # cohorts so soft postselection nests monotonically out of hard postselection.
     cal = soft[:len(train)].sum(axis=0)
     risk = cal[:, 2]/cal[:, 1]
-    order = np.argsort(risk, kind="stable")
-    assert np.all(np.diff(risk[order]) > 0)
+    nonzero = 1 + np.argsort(risk[1:], kind="stable")
+    assert np.all(np.diff(risk[nonzero]) > 0)
+    order = np.concatenate(([0], nonzero))
     ranks = [dict(accepted_public_words=j+1, word_index=int(w), physical_word=int(words[w]),
                   calibration_mean_infidelity=risk[w]) for j, w in enumerate(order)]
     ordered = soft[:, order].copy()
     ordered[:, :, 1:] = np.cumsum(ordered[:, :, 1:], axis=1)
     full = hg_estimate(ordered)
     checks = metadata(OPS / "p1000/summary.json")
-    zero_only = hg_estimate(soft[:, :1])[0]
-    for endpoint, key in [(zero_only, "zero_public_word"), (full[-1], "frozen_soft")]:
+    for endpoint, key in [(full[0], "zero_public_word"), (full[-1], "frozen_soft")]:
         ref = checks[key]
         np.testing.assert_allclose(endpoint[1:], [ref["fresh_A"], ref["conditional_A"],
               1e-6*ref["mean_ppm"], *(1e-6*v for v in ref["mean_ci95"])], rtol=1e-11)
-    hard_ref = budget["policies"]["full_hard"]
-    np.testing.assert_allclose(hg_estimate(hard)[0, [1,3]], [hard_ref["fresh_A"],
-                               1e-6*hard_ref["mean_ppm"]], rtol=1e-12)
     estimate = hg_estimate(ordered[len(train):])
     rows = []
     schedule = "Serial Half-Gross, seed 7613"
-    # The displayed soft curve starts at the threshold admitting two patterns.
-    for j, values in enumerate(estimate[1:], start=1):
+    for j, values in enumerate(estimate):
         cost = attempt/(4*values[1])
-        rows.append(point("[[72,12,6]]", schedule, "soft", risk[order[j]],
+        policy = "hard" if j == 0 else "soft"
+        threshold = 0.0 if j == 0 else risk[order[j]]
+        rows.append(point("[[72,12,6]]", schedule, policy, threshold,
                           j+1, *values, cost))
-    h = hg_estimate(hard[len(train):])[0]
-    rows.append(point("[[72,12,6]]", schedule, "full-hard", "", "", *h,
-                      attempt/(4*h[1])))
-    assert np.all(np.diff(estimate[:,2]) > 0) and h[2] < zero_only[2]
+    assert np.all(np.diff(estimate[:,2]) > 0)
     return rows, ranks
 
 
@@ -190,7 +180,13 @@ def boundary_rows():
 def gross_rows():
     rows = []
     for r in table(GROSS / "points.csv"):
-        rows.append(dict(p=float(r["p"]), fresh_accept=float(r["fresh_accept"]),
+        cond_a = float(r["conditional_accept"])
+        rows.append(dict(p=float(r["p"]),
+                         conditional_accept=cond_a,
+                         conditional_discard=1-cond_a,
+                         conditional_discard_lo95=1-float(r["conditional_accept_hi95"]),
+                         conditional_discard_hi95=1-float(r["conditional_accept_lo95"]),
+                         fresh_accept=float(r["fresh_accept"]),
                          fresh_discard=float(r["fresh_discard"]),
                          discard_lo95=float(r["fresh_discard_lo95"]), discard_hi95=float(r["fresh_discard_hi95"]),
                          mean_infidelity=float(r["mean_T_ppm"])*1e-6,

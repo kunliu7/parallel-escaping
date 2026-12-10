@@ -16,8 +16,8 @@ def half_word(physical):
 
 
 class HalfGrossPolicy:
-    def __init__(self, accepted_words=None):
-        """Use full-hard by default, or release the first 1 through 58 risk-ranked records."""
+    def __init__(self, accepted_words=1):
+        """Word 0 is the paper hard endpoint. None selects the legacy full-record veto."""
         self.allowed = None
         if accepted_words is not None:
             if accepted_words not in range(1,59):

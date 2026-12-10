@@ -1,0 +1,9 @@
+{
+  "physical_locations": 8353,
+  "nonidentity_pauli_or_readout_branches": 55251,
+  "accepted_single_branches": 10632,
+  "accepted_two_branch_histories_at_distinct_locations": 56686597,
+  "distinct_signed_signatures": 16561,
+  "weights_match_log_DEM": true,
+  "shipped_decoder_verified": true
+}

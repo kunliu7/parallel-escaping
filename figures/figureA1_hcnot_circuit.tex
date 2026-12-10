@@ -1,0 +1,113 @@
+% Standalone single-column (PRL \columnwidth = 8.65 cm) color-block circuit
+% schematic for Method 2: logical teleportation via homomorphic CNOTs (hCNOTs).
+% Matches the visual palette and typography of figure1_protocol.tex at 1:1 scale.
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[default]{sourcesanspro}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{ink}{HTML}{1B303C}
+\definecolor{muted}{HTML}{495B66}
+\definecolor{rulegray}{HTML}{D1DBDD}
+\definecolor{host}{HTML}{315B79}
+\definecolor{hostwash}{HTML}{F1F6F8}
+\definecolor{hostmid}{HTML}{DCE7EE}
+\definecolor{teal}{HTML}{107277}
+\definecolor{tealwash}{HTML}{EBF5F5}
+\definecolor{ochre}{HTML}{A75A20}
+\definecolor{ochrewash}{HTML}{FCF3EB}
+
+\newcommand{\ketT}{\lvert T\rangle}
+\newcommand{\ketZero}{\lvert 0\rangle}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm,y=1cm,>=Stealth,
+  every node/.style={inner sep=0pt,text=ink,font=\sffamily\fontsize{8.2}{9.6}\selectfont},
+  regtitle/.style={anchor=west,font=\sffamily\bfseries\fontsize{8.3}{9.6}\selectfont},
+  regsub/.style={anchor=west,text=muted,font=\sffamily\fontsize{7.1}{8.3}\selectfont},
+  blk/.style={rounded corners=2.6pt,line width=.78pt,align=center},
+  blktitle/.style={font=\sffamily\bfseries\fontsize{7.9}{9.2}\selectfont,align=center},
+  blksub/.style={font=\sffamily\fontsize{7.2}{8.3}\selectfont,align=center},
+  qwire/.style={line width=.92pt}
+]
+\path[use as bounding box] (0,0) rectangle (8.65,-2.66);
+
+\def\ySrc{-0.88}
+\def\yHost{-2.14}
+
+% ============================================================================
+% Left register labels
+% ============================================================================
+\node[regtitle,text=teal] at (.02,\ySrc+.13) {Sources};
+\node[regsub]             at (.02,\ySrc-.16) {$m$ Steane};
+
+\node[regtitle,text=host,align=left] at (.02,\yHost) {qLDPC\\host};
+
+% ============================================================================
+% Horizontal quantum rails
+% ============================================================================
+% Top rail: Cultivation -> Pre-hCNOT check -> hCNOT -> M_X
+\draw[qwire,teal] (2.72,\ySrc) -- (5.50,\ySrc);
+
+% Bottom rail: |0>^{otimes m} -> Pre-hCNOT SE -> hCNOT -> Post-hCNOT SE -> |T>^{otimes m}
+\node[font=\fontsize{8.2}{9.4}\selectfont,text=host,anchor=east]
+  at (2.56,\yHost) {$\ketZero^{\otimes m}$};
+\draw[qwire,host,-{Stealth[length=4.0pt,width=3.6pt]}]
+  (2.64,\yHost) -- (7.64,\yHost);
+
+\node[font=\fontsize{8.4}{9.6}\selectfont,text=teal,anchor=west]
+  at (7.72,\yHost) {$\ketT^{\otimes m}$};
+
+% ============================================================================
+% Column 1: Cultivation
+% ============================================================================
+\node[blk,draw=teal,fill=tealwash,minimum width=1.52cm,minimum height=.80cm]
+  (cult) at (1.96,\ySrc) {};
+\node[blktitle,text=teal]      at (1.96,\ySrc+.13) {Cultivation};
+\node[blksub,text=teal!85!ink] at (1.96,\ySrc-.16) {$\ketT^{\otimes m}$};
+
+% ============================================================================
+% Column 2: Pre-hCNOT check (top) & Pre-hCNOT SE (bottom), flush aligned
+% ============================================================================
+\node[blk,draw=ochre,fill=ochrewash,minimum width=1.56cm,minimum height=.80cm]
+  (prechk) at (3.70,\ySrc) {};
+\node[blktitle,text=ochre] at (3.70,\ySrc+.13) {Pre-hCNOT};
+\node[blktitle,text=ochre] at (3.70,\ySrc-.15) {check};
+
+\node[blk,draw=host,fill=hostwash,minimum width=1.56cm,minimum height=.80cm]
+  (prese) at (3.70,\yHost) {};
+\node[blktitle,text=host] at (3.70,\yHost+.13) {Pre-hCNOT};
+\node[blktitle,text=host] at (3.70,\yHost-.15) {SE};
+
+% ============================================================================
+% Column 3: Compact vertical hCNOT (label on top, minimal horizontal footprint)
+% ============================================================================
+\draw[draw=host!70,fill=hostmid!65,dashed,rounded corners=2.6pt,line width=.72pt]
+  (4.72,-0.48) rectangle (5.26,-2.54);
+\node[font=\sffamily\bfseries\fontsize{8.3}{9.5}\selectfont,text=host!95!ink]
+  at (4.99,-0.24) {hCNOT};
+
+\draw[line width=.92pt,draw=ink] (4.99,\ySrc) -- (4.99,\yHost);
+\fill[ink] (4.99,\ySrc) circle (2.0pt);
+\draw[line width=.88pt,draw=ink,fill=white] (4.99,\yHost) circle (.125);
+\draw[line width=.82pt,draw=ink] (4.99-.125,\yHost) -- (4.99+.125,\yHost)
+                                 (4.99,\yHost-.125) -- (4.99,\yHost+.125);
+
+% ============================================================================
+% Column 4: M_X (top) & Post-hCNOT SE (bottom)
+% ============================================================================
+\node[blk,draw=muted!90,fill=rulegray!28,minimum width=.80cm,minimum height=.80cm]
+  (mx) at (5.90,\ySrc) {};
+\node[font=\sffamily\bfseries\fontsize{8.5}{9.6}\selectfont,text=ink]
+  at (5.90,\ySrc) {$M_X$};
+
+\node[blk,draw=host,fill=hostwash,minimum width=1.56cm,minimum height=.80cm]
+  (postse) at (6.28,\yHost) {};
+\node[blktitle,text=host] at (6.28,\yHost+.13) {Post-hCNOT};
+\node[blktitle,text=host] at (6.28,\yHost-.15) {SE};
+
+\end{tikzpicture}
+\end{document}

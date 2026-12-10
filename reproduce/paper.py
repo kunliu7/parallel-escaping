@@ -10,6 +10,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from bb56_hcnot_statistics import benchmark
+from prechecks import results as precheck_results
 from bb_statistics import row
 from boundary import analyze
 from curve_data import (ROOT, BB, HALF, OPS, bb_curves, boundary_rows, gross_rows,
@@ -53,11 +55,10 @@ def bb_endpoints():
 def half_endpoints(curve):
     result=[]
     test=metadata(HALF/"boundary_comparison/plan.json")["evaluation"]
-    for folder, index in [("p1000",0),("first_z_zero",1)]:
-        endpoint = curve[-2 if index==0 else -1]
+    for index, endpoint in [(0, curve[-1]), (1, curve[0])]:
         masses=[]
         for i in test:
-            p=OPS/folder/f"{i:02}.out"
+            p=OPS/"p1000"/f"{i:02}.out"
             n,h,ref,_,pref,_=np.loadtxt(p,max_rows=1)
             a,j,*delta=np.loadtxt(p,skiprows=1)[index]
             masses.append(h**4*pref/n*np.r_[a,j,a*ref+np.array(delta)])
@@ -120,9 +121,10 @@ def run(out):
                              ("figureB1_points.csv",bound),("figureD1_points.csv",gross)]:
         compare(records,ROOT/"figures"/filename)
         save_table(out/filename,records)
-    save_table(out/"table_III.csv",points)
-    save_table(out/"table_IV.csv",sweep)
-    save_table(out/"gross8.csv",[gross8_point()])
+    for name, rows in [("table_III", points), ("table_IV", sweep), ("gross8", [gross8_point()]),
+                       ("bb56_hcnot", [benchmark()]), ("prechecks", precheck_results())]:
+        compare(rows, ROOT / "data/tables" / (name + ".csv"))
+        save_table(out / (name + ".csv"), rows)
     with plt.rc_context({"font.family":"DejaVu Sans","font.size":9,"pdf.fonttype":42,"ps.fonttype":42,
                          "axes.labelsize":9,"xtick.labelsize":8.3,"ytick.labelsize":8.3,
                          "axes.spines.right":False,"axes.spines.top":False,"axes.edgecolor":"#90a1a8",
@@ -130,10 +132,11 @@ def run(out):
                          "axes.linewidth":.65,"xtick.major.width":.65,"ytick.major.width":.65}):
         for name,fig in [("figure2_tradeoff",tradeoff(bb,half)),("figureB1_boundary",boundary(bound)),
                          ("figureD1_gross12",gross_scan(gross))]:
-            settings=dict(bbox_inches="tight",pad_inches=.02) if name=="figure2_tradeoff" else {}
+            settings=dict(bbox_inches="tight",pad_inches=.02) if name in ("figure2_tradeoff","figureD1_gross12") else {}
             fig.savefig(out/(name+".pdf"),metadata={"CreationDate":None,"Title":name},**settings)
             plt.close(fig)
-    print("Verified 93 tradeoff points, 58 ranks, the paired comparison, four Gross noise rates and the eight-state benchmark.")
+    print("Verified 93 tradeoff points, 58 ranks, the boundary comparison, four Gross noise rates,")
+    print("the eight-state BB56 and Gross benchmarks, and eight source-precheck configurations.")
 
 
 if __name__=="__main__":

@@ -1,0 +1,55 @@
+{
+  "shots": 1048576,
+  "accepted": 11527,
+  "fresh_acceptance": 0.010993003845214844,
+  "first_seed": 7120800,
+  "eight_actual_Clifft_sources": true,
+  "seed_dense_width": 4,
+  "simulation_program_sha256": "b76d2f73ab60e13fb8786ec862b1e356ea854f47f046a3c6a202c89404fc5c50",
+  "independent_Stim_source_generators": 48,
+  "signed_Choi_observables": 16,
+  "visible_bits": 112,
+  "scoring_only_terminal_checks": 56,
+  "noiseless_actual_T_assays": [
+    {
+      "lane": 0,
+      "shots": 256,
+      "wrong": 0
+    },
+    {
+      "lane": 1,
+      "shots": 256,
+      "wrong": 0
+    },
+    {
+      "lane": 2,
+      "shots": 256,
+      "wrong": 0
+    },
+    {
+      "lane": 3,
+      "shots": 256,
+      "wrong": 0
+    },
+    {
+      "lane": 4,
+      "shots": 256,
+      "wrong": 0
+    },
+    {
+      "lane": 5,
+      "shots": 256,
+      "wrong": 0
+    },
+    {
+      "lane": 6,
+      "shots": 256,
+      "wrong": 0
+    },
+    {
+      "lane": 7,
+      "shots": 256,
+      "wrong": 0
+    }
+  ]
+}

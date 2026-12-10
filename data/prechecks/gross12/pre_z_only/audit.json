@@ -1,0 +1,25 @@
+{
+  "circuit_sha256": "12657a216f9b697668c46a9ac91e385338b02bfcb39bc489ec37cb6d16a104e1",
+  "visible": 342,
+  "signatures": 16561,
+  "accepted_single_signatures": 648,
+  "candidate_pairs": 216900,
+  "terminal_words": 208261,
+  "conflicting_assignments": {},
+  "witnesses": [],
+  "three_fault_witness": {
+    "kind": "three physical MX result flips, equivalently Z immediately before MX",
+    "lane": 0,
+    "measurement_records": [
+      312,
+      325,
+      329
+    ],
+    "visible": 0,
+    "terminal": 0,
+    "logical_bits": [
+      1
+    ]
+  },
+  "certified_distance": 3
+}

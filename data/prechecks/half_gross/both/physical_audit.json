@@ -1,0 +1,22 @@
+{
+  "physical_locations": 4095,
+  "nonidentity_pauli_or_readout_branches": 26229,
+  "accepted_single_branches": 5200,
+  "accepted_two_branch_histories_at_distinct_locations": 13603385,
+  "distinct_signed_signatures": 7218,
+  "weights_match_log_DEM": true,
+  "cross_ticks_zero_based": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "handoff_noisy_sites": 28,
+  "stabilizer_conjugations_checked": 24,
+  "recovery_verification": "recovery_check.json"
+}

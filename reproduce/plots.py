@@ -26,71 +26,105 @@ def resource(rows, column):
     return np.array([r["active_qubit_ticks_per_T"]/1000 for r in rows])
 
 
+# Representative Half-Gross thresholds (1=hard through 58=full soft), spaced
+# cleanly along the sweep so error bars match Row 1's visual style.
+HALF_GROSS_INDICES = (0, 8, 16, 24, 32, 40, 48, 57)
+BB_MAX_INFIDELITY = 10e-6
+
+
 def tradeoff(bb, half):
-    fig, axes = plt.subplots(2, 2, figsize=(7.08, 4.60), sharey="row",
-                             gridspec_kw=dict(left=.088, right=.988, bottom=.095, top=.948,
-                                              hspace=.40, wspace=.18))
+    fig, axes = plt.subplots(2, 2, figsize=(7.08, 5.42), sharey="row",
+                             gridspec_kw=dict(left=.088, right=.988, bottom=.082, top=.802,
+                                              hspace=.56, wspace=.18))
     for ax in axes.flat:
         ax.set_axisbelow(True)
         ax.grid(axis="y", color="#d7dfe1", lw=.55)
         ax.tick_params(pad=2.5)
+
+    # Row 1: Method 1 -- In-place code switching (log y in [0.7, 10] x 10^-6)
     for ax in axes[0]:
         ax.set_yscale("log")
-        ax.set_ylim(.46, 600)
-        ax.set_yticks([.5, 1, 3, 10, 30, 100, 300], ["0.5", "1", "3", "10", "30", "100", "300"])
+        ax.set_ylim(.70, 11.4)
+        ax.set_yticks([.7, 1, 2, 3, 5, 10], ["0.7", "1", "2", "3", "5", "10"])
         ax.yaxis.set_minor_formatter(NullFormatter())
         ax.yaxis.set_minor_locator(NullLocator())
-    axes[0, 0].set(xlim=(29, 84.4), xticks=[30, 40, 50, 60, 70, 80])
+    axes[0, 0].set(xlim=(35.5, 83.8), xticks=[40, 50, 60, 70, 80])
     axes[0, 1].set_xscale("log")
-    axes[0, 1].set(xlim=(3.8, 205), xticks=[5, 10, 20, 50, 100, 200],
+    axes[0, 1].set(xlim=(4.3, 200), xticks=[5, 10, 20, 50, 100, 200],
                    xticklabels=["5", "10", "20", "50", "100", "200"])
     axes[0, 1].xaxis.set_minor_locator(NullLocator())
+
     for host, (marker, color) in HOSTS.items():
-        rows = [r for r in bb if r["host"] == host]
+        rows = [r for r in bb if r["host"] == host and r["mean_infidelity"] <= BB_MAX_INFIDELITY]
         assert rows[0]["policy"] == "hard"
         y, lo, hi = interval(rows)
         for column, ax in enumerate(axes[0]):
             x = resource(rows, column)
             ax.errorbar(x, y, yerr=[y-lo, hi-y], fmt=marker+"-", color=color, lw=1.3,
-                        ms=3.5, mew=.85, elinewidth=.85, capsize=2.6)
-            ax.plot(x[0], y[0], marker=marker, ms=4.8, mfc="white", mec=color, ls="", mew=1.2, zorder=5)
-    hosts = [Line2D([], [], marker=m, color=c, ls="-", ms=4, lw=1.3, label=h)
-             for h, (m,c) in HOSTS.items()]
-    axes[0, 0].legend(handles=hosts, title="BB hosts (a, b)", loc="upper right",
-                      borderaxespad=.12, handlelength=1.35, handletextpad=.4, labelspacing=.22,
-                      frameon=True, framealpha=1, edgecolor="none", facecolor="white",
-                      fontsize=8.3, title_fontsize=8.3)
-    axes[1, 0].set(xlim=(92.15,95.6), xticks=[92.5,93,93.5,94,94.5,95,95.5],
-                   xticklabels=["92.5","93","93.5","94","94.5","95","95.5"])
-    axes[1, 1].set(xlim=(38.3,66.6), xticks=[40,45,50,55,60,65])
-    rows = [r for r in half if r["policy"] == "soft"]
-    hard, = [r for r in half if r["policy"] == "full-hard"]
+                        ms=3.7, mew=.85, elinewidth=.9, capsize=2.6)
+            ax.plot(x[0], y[0], marker=marker, ms=5.0, mfc="white", mec=color, ls="", mew=1.25, zorder=5)
+
+    center_x = 0.5 * (axes[0, 0].get_position().x0 + axes[0, 1].get_position().x1)
+
+    # Single figure-wide Hard / Soft marker legend at top center for all panels.
+    policy_handles = [
+        Line2D([], [], marker="o", color=INK, mfc="white", mec=INK, mew=1.3, ls="", ms=5.0,
+               label="Hard postselection"),
+        Line2D([], [], marker="o", color=INK, mfc=INK, mec=INK, ls="", ms=4.2,
+               label="Soft postselection"),
+    ]
+    global_leg = fig.legend(handles=policy_handles, loc="upper center",
+                            bbox_to_anchor=(center_x, 0.992), ncol=2,
+                            columnspacing=1.8, handlelength=1.1, handletextpad=.45,
+                            frameon=True, facecolor="#f4f7f8", edgecolor="#d1dbdd",
+                            framealpha=1.0, fontsize=8.8)
+    global_leg.get_frame().set_linewidth(0.7)
+
+    # Row 1 host color legend directly under Method 1 banner.
+    hosts = [Line2D([], [], marker=m, color=c, ls="-", ms=4.3, lw=1.3, label=h)
+             for h, (m, c) in HOSTS.items()]
+    fig.legend(handles=hosts, loc="upper center", bbox_to_anchor=(center_x, 0.880),
+               ncol=5, columnspacing=1.15, handlelength=1.4, handletextpad=.4,
+               frameon=False, fontsize=8.8)
+
+    # Row 2: Method 2 -- Teleportation via homomorphic CNOTs (log y in [1.5, 3.5] x 10^-6)
+    assert half[0]["policy"] == "hard" and len(half) == 58
+    sampled = [half[i] for i in HALF_GROSS_INDICES]
+    y_hg, lo_hg, hi_hg = interval(sampled)
+    axes[1, 0].set(xlim=(92.15, 94.88), xticks=[92.5, 93, 93.5, 94, 94.5],
+                   xticklabels=["92.5", "93", "93.5", "94", "94.5"])
+    axes[1, 1].set_xscale("log")
+    axes[1, 1].set(xlim=(38.5, 59.5), xticks=[40, 45, 50, 55],
+                   xticklabels=["40", "45", "50", "55"])
+    axes[1, 1].xaxis.set_minor_locator(NullLocator())
     for column, ax in enumerate(axes[1]):
-        x = resource(rows, column)
-        y, lo, hi = interval(rows)
-        ax.fill_between(x, lo, hi, color=SOFT_INK, alpha=.18, ec="none")
-        ax.plot(x, y, ".-", color=SOFT_INK, ms=2.8, lw=1.12)
-        ax.plot(x[[0,-1]], y[[0,-1]], "o", color=SOFT_INK, ms=3.6)
-        ax.annotate("Soft", (x[-1],y[-1]), xytext=(5, 7), textcoords="offset points",
-                    fontsize=8.4, color=SOFT_INK)
-        y, lo, hi = interval([hard])
-        hx = resource([hard], column)
-        ax.errorbar(hx, y, yerr=[y-lo, hi-y], fmt="D", color=INK, mfc="white", mew=1.3,
-                    ms=5.0, elinewidth=1.1, capsize=3)
-        ax.annotate("Full-hard", (hx[0], y[0]), xytext=(-1,-13), textcoords="offset points",
-                    ha="right", va="center", color=INK, fontsize=8.2)
-        ax.set(ylim=(1.65,3.25), yticks=[1.75,2,2.25,2.5,2.75,3,3.25],
-               yticklabels=["1.75","2","2.25","2.5","2.75","3","3.25"])
-    for ax in axes[:,1]:
+        ax.set_yscale("log")
+        ax.set_ylim(1.48, 3.65)
+        ax.set_yticks([1.5, 2, 2.5, 3, 3.5], ["1.5", "2", "2.5", "3", "3.5"])
+        ax.yaxis.set_minor_formatter(NullFormatter())
+        ax.yaxis.set_minor_locator(NullLocator())
+        x_hg = resource(sampled, column)
+        ax.errorbar(x_hg, y_hg, yerr=[y_hg-lo_hg, hi_hg-y_hg], fmt="o-", color=BLUE, lw=1.35,
+                    ms=3.8, mew=.85, elinewidth=.95, capsize=2.6)
+        ax.plot(x_hg[0], y_hg[0], marker="o", ms=5.2, mfc="white", mec=BLUE, ls="", mew=1.3, zorder=5)
+
+    for ax in axes[:, 1]:
         ax.tick_params(labelleft=True)
-    for ax in axes[:,0]:
+    for ax in axes[:, 0]:
         ax.set_xlabel("Discard rate (% of heralded batches)")
         ax.set_ylabel(r"Mean infidelity ($\times 10^{-6}$)")
-    for ax in axes[:,1]:
+    for ax in axes[:, 1]:
         ax.set_xlabel(r"Active qubit-ticks / delivered T ($\times 10^3$)")
-    for ax, title in zip(axes.flat, ["(a)   In-place switching", "(b)   In-place switching",
-                                     "(c)   Half-Gross hCNOT", "(d)   Half-Gross hCNOT"]):
-        ax.set_title(title, loc="left", fontsize=9.3, weight="bold", pad=6)
+    for ax, label in zip(axes.flat, ["(a)", "(b)", "(c)", "(d)"]):
+        ax.set_title(label, loc="left", fontsize=9.2, weight="bold", pad=4)
+
+    # Full-width row banners synchronized verbatim with Figure 1 method names.
+    fig.text(center_x, 0.916, "Method 1: In-place code switching (self-dual BB hosts)",
+             ha="center", va="top", fontsize=9.8, weight="bold", color=INK)
+    row2_top = axes[1, 0].get_position().y1
+    fig.text(center_x, row2_top + 0.060,
+             "Method 2: Teleportation via homomorphic CNOTs ([[72,12,6]] Half-Gross)",
+             ha="center", va="top", fontsize=9.8, weight="bold", color=INK)
     return fig
 
 
@@ -116,25 +150,25 @@ def boundary(rows):
 
 
 def gross_scan(rows):
-    fig, axes = plt.subplots(1,2,figsize=(7.08,2.48))
-    fig.subplots_adjust(left=.105,right=.985,bottom=.24,top=.85,wspace=.34)
+    fig, axes = plt.subplots(1,2,figsize=(7.08,2.42))
+    fig.subplots_adjust(left=.072,right=.99,bottom=.19,top=.88,wspace=.26)
     p = np.array([r["p"] for r in rows])*1e4
     ax,bx = axes
-    # Format the survival-log axis in the original synchronous discard probability.
+    # Format the survival-log axis in the conditional escape discard rate 1 - P(A | C).
     discard, lo, hi = [np.array([r[key] for r in rows]) for key in
-                       ("fresh_discard","discard_lo95","discard_hi95")]
+                       ("conditional_discard","conditional_discard_lo95","conditional_discard_hi95")]
     transform = lambda d: -np.log10(1-d)
     y = transform(discard)
     ax.errorbar(p,y,yerr=[y-transform(lo),transform(hi)-y],fmt="o-",color=BLUE,
                 lw=1.4,capsize=3,ms=4.2)
-    ax.set(yticks=transform(np.array([.5,.9,.99,.999,.9999])),
-           yticklabels=["50%","90%","99%","99.9%","99.99%"], ylim=(.12,4.7))
+    ax.set(yticks=transform(np.array([0.0,.5,.9,.99,.999])),
+           yticklabels=["0%","50%","90%","99%","99.9%"], ylim=(-.12,3.18))
     y,lo,hi = interval(rows)
     bx.errorbar(p,y,yerr=[y-lo,hi-y],fmt="o-",color=TEAL,lw=1.4,capsize=3,ms=4.2)
     bx.set_yscale("log")
     bx.set(ylim=(.0024,1.7),yticks=[.003,.01,.03,.1,.3,1],yticklabels=["0.003","0.01","0.03","0.1","0.3","1"])
-    for a, title in zip(axes, ["(a)   Whole-batch discard", r"(b)   Mean infidelity ($\times10^{-6}$)"]):
-        a.set_title(title,loc="left",weight="bold",fontsize=9.5)
+    for a, title in zip(axes, ["(a)  Discard rate (% of heralded batches)", r"(b)  Mean infidelity ($\times10^{-6}$)"]):
+        a.set_title(title,loc="left",weight="bold",fontsize=9.1)
         a.set_xscale("log")
         a.set(xticks=[1,2,5,10],xticklabels=["1","2","5","10"],xlabel=r"Physical error rate $p$ ($\times10^{-4}$)")
         a.xaxis.set_minor_locator(NullLocator())

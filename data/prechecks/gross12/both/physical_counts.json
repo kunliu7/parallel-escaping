@@ -1,0 +1,73 @@
+{
+  "physical_locations": 9601,
+  "nonidentity_pauli_or_readout_branches": 62931,
+  "accepted_single_branches": 12000,
+  "accepted_two_branch_histories_at_distinct_locations": 72189529,
+  "distinct_signed_signatures": 18049,
+  "weights_match_log_DEM": true,
+  "shipped_decoder_verified": true,
+  "phase_pair": {
+    "target": 0,
+    "faults": [
+      {
+        "instruction": 787,
+        "tick": 10,
+        "noise": "DEPOLARIZE1",
+        "pauli": "Z0"
+      },
+      {
+        "instruction": 814,
+        "tick": 17,
+        "noise": "DEPOLARIZE2",
+        "pauli": "Z0"
+      }
+    ],
+    "single_responses": [
+      {
+        "visible": [
+          78,
+          83,
+          133,
+          330,
+          336,
+          338,
+          378,
+          390,
+          392
+        ],
+        "terminal": [],
+        "logical": [
+          9
+        ]
+      },
+      {
+        "visible": [
+          78,
+          83,
+          133
+        ],
+        "terminal": [],
+        "logical": [
+          13,
+          21
+        ]
+      }
+    ],
+    "combined": {
+      "visible": [
+        330,
+        336,
+        338,
+        378,
+        390,
+        392
+      ],
+      "terminal": [],
+      "logical": [
+        9,
+        13,
+        21
+      ]
+    }
+  }
+}

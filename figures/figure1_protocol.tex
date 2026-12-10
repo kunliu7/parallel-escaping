@@ -1,4 +1,6 @@
 % Standalone, two-column manuscript figure.
+% Synchronized between prj_culti/42_v1_figures/paper/figure1_protocol.tex
+% and parallel-escaping-paper/figs/figure1_protocol.tex.
 \documentclass[tikz,border=3pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -28,42 +30,64 @@
                   (.215,.12),(0,-.23),(0,0)} \fill[#1] \p circle (1.05pt);
 }
 
-% The same array is used for both views. Each row is one Steane support.
+% Compact 4-triangle variant for physical hCNOT view in panel (d).
+\newcommand{\ministea}[1]{%
+  \path[fill=#1!11] (-.26,-.14) -- (.26,-.14) -- (0,.29) -- cycle;
+  \draw[draw=#1,line width=.58pt,line join=round]
+    (-.26,-.14) -- (.26,-.14) -- (0,.29) -- cycle;
+  \draw[draw=#1!65,line width=.42pt]
+    (-.13,.075) -- (0,0) -- (.13,.075) (0,0) -- (0,-.14);
+  \foreach \p in {(-.26,-.14),(.26,-.14),(0,.29),(-.13,.075),
+                  (.13,.075),(0,-.14),(0,0)} \fill[#1] \p circle (.85pt);
+}
+
+% The same 8x7 data array is used for both views in panel (c).
+% Each row is one seven-qubit Steane support.
 \newcommand{\datasites}{%
   \foreach \r in {0,...,7} {
     \ifnum\r=0 \def\dotcolor{teal}\else\def\dotcolor{muted!78}\fi
-    \foreach \c in {0,...,6} \fill[\dotcolor] (.292*\c,-.258*\r) circle (1.27pt);
+    \foreach \c in {0,...,6} \fill[\dotcolor] (.265*\c,-.242*\r) circle (1.2pt);
   }
 }
 
 \begin{document}
 \begin{tikzpicture}[
   x=1cm,y=1cm,>=Stealth,
-  every node/.style={inner sep=0pt,text=ink,font=\sffamily\fontsize{10}{12}\selectfont},
-  title/.style={anchor=west,font=\sffamily\bfseries\fontsize{11.4}{13}\selectfont},
-  heading/.style={font=\sffamily\bfseries\fontsize{10.5}{12}\selectfont},
-  note/.style={text=muted,font=\sffamily\fontsize{9.2}{11}\selectfont},
-  state/.style={font=\fontsize{11}{12}\selectfont},
-  flow/.style={-{Stealth[length=4.8pt,width=4.5pt]},line width=1.05pt},
-  wire/.style={line width=.95pt},
-  register/.style={anchor=west,font=\sffamily\bfseries\fontsize{9.3}{11}\selectfont},
-  gate/.style={draw=ink,fill=white,rounded corners=1.5pt,line width=.75pt,
-               minimum height=.50cm,inner xsep=4pt}
+  every node/.style={inner sep=0pt,text=ink,font=\sffamily\fontsize{9.6}{11.5}\selectfont},
+  title/.style={anchor=west,font=\sffamily\bfseries\fontsize{10.8}{12.5}\selectfont},
+  heading/.style={font=\sffamily\bfseries\fontsize{10.0}{11.5}\selectfont},
+  note/.style={text=muted,font=\sffamily\fontsize{8.7}{10.4}\selectfont},
+  smallnote/.style={text=muted,font=\sffamily\fontsize{8.1}{9.7}\selectfont},
+  state/.style={font=\fontsize{10.6}{12}\selectfont},
+  flow/.style={-{Stealth[length=4.6pt,width=4.3pt]},line width=1.0pt},
+  branch/.style={-{Stealth[length=4.8pt,width=4.4pt]},draw=host,line width=.95pt,rounded corners=5pt},
+  pill/.style={draw=host!75,fill=white,rounded corners=2.5pt,line width=.65pt,
+               inner xsep=5pt,inner ysep=2.2pt,text=host,
+               font=\sffamily\bfseries\fontsize{8.4}{9.5}\selectfont},
+  card/.style={draw=rulegray,fill=white,rounded corners=4.5pt,line width=.65pt},
+  dashedbox/.style={draw=host!75,dashed,rounded corners=3pt,line width=.72pt},
+  wire/.style={line width=.92pt},
+  register/.style={anchor=west,font=\sffamily\bfseries\fontsize{8.8}{10.5}\selectfont},
+  gate/.style={draw=ink,fill=white,rounded corners=1.5pt,line width=.72pt,
+               minimum height=.48cm,inner xsep=3.5pt}
 ]
-\path[use as bounding box] (0,0) rectangle (17.6,-8.41);
+\path[use as bounding box] (0,0) rectangle (17.64,-9.52);
 
-% (a) The seed and the larger patch encode the same single logical state.
+% ============================================================================
+% (a) Single-state escape (Gidney et al.)
+% ============================================================================
 \node[title] (single) at (0,-.19) {(a)\enspace Single-state escape};
 \node[note,anchor=west] at ([xshift=6pt]single.east) {Gidney et al.};
-\begin{scope}[shift={(1.20,-2.03)},scale=1.45]\steanepatch{teal}\end{scope}
-\node[state,text=teal] at (2.39,-1.98) {$\ketT$};
-\draw[flow] (2.91,-1.98) -- (4.93,-1.98);
-\node[note,above=4pt] at (3.92,-1.98) {Escape};
-\node[note] at (1.48,-3.44) {2D color code};
+\node[heading] at (1.50,-.89) {Cultivated T state};
+\begin{scope}[shift={(1.22,-2.12)},scale=1.42]\steanepatch{teal}\end{scope}
+\node[state,text=teal] at (2.40,-2.07) {$\ketT$};
+\draw[flow] (2.92,-2.07) -- (4.92,-2.07);
+\node[note,above=4pt] at (3.92,-2.07) {Escape};
+\node[note] at (1.48,-3.46) {Steane code};
 
 % X/Z tile supports of Gidney--Shutty--Jones, make_post_escape_matchable_code
 % (dcolor=3, dsurface=7), rotated to the orientation of their Fig. 11.
-\begin{scope}[shift={(5.46,-.95)},yscale=-1,
+\begin{scope}[shift={(5.46,-1.00)},yscale=-1,
   faceX/.style={fill=host!45,draw=host!70,line width=.24pt,line join=round},
   faceZ/.style={fill=host!13,draw=host!70,line width=.24pt,line join=round}]
   \path[faceZ] svg {M0,0 L 9.6,0 L 19.2,9.6 L 14.4,14.4 L 4.8,14.4 L 0,9.6 L 0,0 Z};
@@ -116,95 +140,171 @@
   \path[faceZ] svg {M 57.6,48 C 60.251,48 62.4,45.851 62.4,43.2 C 62.4,40.549 60.251,38.4 57.6,38.4 L 57.6,48 Z};
   \path[faceX] svg {M 48,57.6 C 48,60.251 50.149,62.4 52.8,62.4 C 55.451,62.4 57.6,60.251 57.6,57.6 L 48,57.6 Z};
 \end{scope}
-\node[state,text=teal] at (8.13,-1.98) {$\ketT$};
-\node[note] at (6.61,-3.44) {Surface-code patch};
+\node[state,text=teal] at (8.13,-2.07) {$\ketT$};
+\node[note] at (6.61,-3.46) {Surface-code patch};
 
-% (b) Repeat the visual convention of (a), with one shared destination.
+% Vertical divider between prior work (a) and this work (b)
+\draw[rulegray,line width=.6pt] (8.60,-.05) -- (8.60,-3.56);
+
+% ============================================================================
+% (b) Parallel escape (This work)
+% ============================================================================
 \begin{scope}[shift={(8.98,0)}]
   \node[title] (parallel) at (0,-.19) {(b)\enspace Parallel escape};
   \node[note,anchor=west] at ([xshift=6pt]parallel.east) {This work};
-  \node[heading] at (1.64,-.89) {High-fidelity T states};
+  \node[heading] at (1.50,-.89) {Cultivated T states};
   \draw[host,fill=hostwash,rounded corners=4pt,line width=.9pt]
-    (3.86,-.70) rectangle (6.74,-3.29);
-  \node[heading,text=host] at (5.30,-1.02) {One qLDPC host};
-  \foreach \idx/\colour/\ysource/\ytarget in {1/teal/-1.63/-1.71,m/ochre/-2.98/-2.80} {
+    (4.06,-.70) rectangle (6.88,-3.32);
+  \node[heading,text=host] at (5.47,-1.02) {One qLDPC host};
+  \foreach \idx/\colour/\ysource/\ytarget in {1/teal/-1.65/-1.72,m/ochre/-3.00/-2.82} {
     \begin{scope}[shift={(.85,\ysource)}]\steanepatch{\colour}\end{scope}
     \node[state,text=\colour] at (1.90,\ysource) {$\ketT_{\idx}$};
     \draw[flow,draw=\colour] (2.38,\ysource)
-      .. controls (3.05,\ysource) and (3.60,\ytarget) .. (4.70,\ytarget);
-    \node[state,text=\colour] at (5.46,\ytarget) {$\ketT_{\ell_{\idx}}$};
+      .. controls (3.15,\ysource) and (3.75,\ytarget) .. (4.86,\ytarget);
+    \node[state,text=\colour] at (5.60,\ytarget) {$\ketT_{\ell_{\idx}}$};
   }
-  \node[note] at (1.90,-2.27) {$\vdots$};
-  \node[note] at (5.46,-2.22) {$\vdots$};
-  \draw[flow,draw=host] (6.74,-2.08) -- (8.51,-2.08);
-  \node[note,text=host,above=4pt] at (7.68,-2.08) {Computation};
+  \node[note] at (1.90,-2.30) {$\vdots$};
+  \node[note] at (5.60,-2.24) {$\vdots$};
+  \draw[flow,draw=host] (6.88,-2.08) -- (8.56,-2.08);
+  \node[note,text=host,above=4pt] at (7.74,-2.08) {Computation};
 \end{scope}
 
-\draw[rulegray,line width=.55pt] (0,-3.82) -- (17.64,-3.82);
-\draw[rulegray,line width=.55pt] (8.59,-.03) -- (8.59,-3.55);
-\draw[rulegray,line width=.55pt] (8.59,-4.07) -- (8.59,-8.30);
-\node[title] at (0,-4.28) {(c)\enspace In-place code switching};
-\node[note,anchor=west] at (0,-4.76) {Same 56 data qubits};
+% ============================================================================
+% Branching connectors: (b) -> Method 1 (c) and Method 2 (d)
+% ============================================================================
+% Stem drops cleanly below the parallel escape region of (b) (x = 12.60)
+\draw[draw=host,line width=.95pt] (12.60,-3.46) -- (12.60,-3.86);
+\fill[host] (12.60,-3.86) circle (1.7pt);
+\draw[branch] (12.60,-3.86) -- (3.86,-3.86) -- (3.86,-4.68);
+\draw[branch] (12.60,-3.86) -- (12.60,-4.68);
+\node[pill] at (3.86,-4.18) {Method 1};
+\node[pill] at (12.60,-4.18) {Method 2};
 
-% (c) Source boundaries enclose one row apiece. After the change of checks
-% all 56 sites belong to one block. The colored row supports both logical Paulis.
-\begin{scope}[shift={(.55,-5.33)}]
+% ============================================================================
+% (c) Method 1: In-place code switching
+% ============================================================================
+\draw[card] (0,-4.70) rectangle (7.72,-9.48);
+\node[title] at (.24,-5.04) {(c)\enspace In-place code switching};
+\node[note,anchor=west] at (.24,-5.45) {Same 56 data qubits};
+
+% Left: 8 Steane source blocks (row 0 highlighted for logical support)
+\begin{scope}[shift={(.62,-5.98)}]
   \foreach \r in {0,...,7} {
     \ifnum\r=0 \colorlet{rowcolor}{teal}\else\colorlet{rowcolor}{muted!55}\fi
-    \draw[draw=rowcolor,fill=rowcolor!6,line width=.48pt,rounded corners=2pt]
-      (-.15,-.258*\r+.102) rectangle (1.902,-.258*\r-.102);
+    \draw[draw=rowcolor,fill=rowcolor!6,line width=.48pt,rounded corners=1.8pt]
+      (-.14,-.242*\r+.096) rectangle (1.730,-.242*\r-.096);
   }
   \datasites
 \end{scope}
-\draw[flow,draw=ink] (2.77,-6.38) -- (5.47,-6.38);
-\node[align=center] at (4.12,-5.88) {Measure\\BB checks};
-\begin{scope}[shift={(5.93,-5.33)}]
-  \draw[draw=host,fill=hostwash,rounded corners=4pt,line width=.85pt]
-    (-.21,.20) rectangle (1.962,-2.006);
-  \fill[teal!15,rounded corners=2pt] (-.15,.102) rectangle (1.902,-.102);
+
+% Center arrow + stabilizer-group overlap intuition callout
+\draw[flow,draw=ink] (2.56,-6.78) -- (5.16,-6.78);
+\node[align=center,font=\sffamily\fontsize{9.2}{10.8}\selectfont] at (3.86,-6.30)
+  {Measure\\BB checks};
+\node[smallnote,align=center,fill=hostwash,draw=host!30,rounded corners=2.5pt,
+      inner xsep=5pt,inner ysep=3pt,text=ink] at (3.86,-7.56)
+  {Maximize stabilizer\\group overlap};
+
+% Right: 1 self-dual BB host block
+\begin{scope}[shift={(5.56,-5.98)}]
+  \draw[draw=host,fill=hostwash,rounded corners=4pt,line width=.82pt]
+    (-.20,.18) rectangle (1.790,-1.88);
+  \fill[teal!15,rounded corners=1.8pt] (-.14,.096) rectangle (1.730,-.096);
   \datasites
 \end{scope}
-\node[note,align=center] at (1.43,-7.85) {8 Steane blocks\\$[[7,1,3]]$ each};
-\node[note,align=center] at (6.81,-7.85) {1 self-dual BB block\\e.g., $[[56,8,6]]$};
 
-% (d) Horizontal registers for the m parallel source--target pairs.
-\begin{scope}[shift={(8.98,-4.16)}]
-\def\sourceY{-1.18}
-\def\hostY{-3.48}
-\node[title] at (0,-.12) {(d)\enspace Teleportation via homomorphic CNOTs};
+\node[note,align=center] at (1.42,-8.86) {8 Steane blocks\\$[[7,1,3]]$ each};
+\node[note,align=center] at (6.36,-8.86) {1 self-dual BB block\\e.g., $[[56,8,6]]$};
 
-% Both slashes denote m logical wires. All m targets are in the same block.
-\draw[draw=host!45,fill=hostwash,rounded corners=4pt,line width=.55pt]
-  (0,-2.40) rectangle (8.66,-3.96);
-\node[register,text=teal] at (.15,-.68) {Sources};
-\node[register,text=host] at (.15,-2.62) {qLDPC host};
-\node[note,text=host,anchor=west] at (.15,-2.99) {e.g., Gross code};
-\node[anchor=west,text=teal] at (.15,\sourceY) {$\lvert T\rangle^{\otimes m}$};
-\node[anchor=west,text=host] at (.15,\hostY) {$\lvert 0\rangle^{\otimes m}$};
-\draw[wire,teal] (1.31,\sourceY) -- (5.05,\sourceY);
-\draw[wire,host,-{Stealth[length=4.4pt]}] (1.31,\hostY) -- (7.34,\hostY);
-\foreach \y/\colour/\labeloffset in {\sourceY/teal/.28,\hostY/host/-.25} {
-  \draw[wire,\colour] (1.95,\y-.115) -- (2.12,\y+.115);
-  \node[note,text=\colour] at (2.04,{\y+\labeloffset}) {$m$};
+% ============================================================================
+% (d) Method 2: Teleportation via homomorphic CNOTs
+% ============================================================================
+\draw[card] (7.96,-4.70) rectangle (17.64,-9.48);
+\node[title] at (8.20,-5.04) {(d)\enspace Teleportation via homomorphic CNOTs};
+
+% Left sub-panel: Physical hCNOT intuition (4 Steane blocks -> 1 qLDPC host)
+\draw[dashedbox,fill=white] (8.18,-5.52) rectangle (11.24,-8.68);
+\node[font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont,text=host]
+  at (9.71,-5.73) {Physical hCNOT};
+
+% 4 Steane triangles (top row)
+\foreach \cx in {8.56,9.32,10.08,10.84} {
+  \begin{scope}[shift={(\cx,-6.28)}]\ministea{teal}\end{scope}
 }
 
-% The register gate implements the pairwise logical CNOTs j -> \ell_j.
-\draw[wire,ink] (2.56,\sourceY) -- (2.56,\hostY);
-\fill[ink] (2.56,\sourceY) circle (2.3pt);
-\draw[wire,ink,fill=hostwash] (2.56,\hostY) circle (.145);
-\draw[wire,ink] (2.415,\hostY) -- (2.705,\hostY)
-  (2.56,\hostY-.145) -- (2.56,\hostY+.145);
-\node[anchor=west] at (2.76,-1.83) {Homomorphic CNOT};
+% qLDPC host block (bottom row)
+\draw[draw=host,fill=hostwash,rounded corners=3.5pt,line width=.78pt]
+  (8.36,-7.56) rectangle (11.06,-8.52);
+\node[font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont,text=host]
+  at (9.71,-8.31) {qLDPC host};
 
-% X readout is independent on each source. The m outcomes set the host frame.
-\node[gate,minimum width=.80cm] (measure) at (5.05,\sourceY) {$M_X$};
-\node[gate,minimum width=1.59cm] (frame) at (6.10,\hostY) {Pauli frame};
-\draw[draw=ink,double=white,double distance=.75pt,line width=.64pt,
-      -{Stealth[length=3.7pt]}] (measure.east) -| (frame.north);
-\node[note,anchor=west] at (6.25,-1.82) {$s_1,\ldots,s_m$};
+% Cross-block physical CNOTs from the 4 Steane triangles into the host block
+\foreach \sx/\sy/\tx/\ty in {
+  8.30/-6.42/8.62/-7.76,
+  8.56/-6.42/9.08/-7.97,
+  8.82/-6.42/9.66/-7.76,
+  9.06/-6.42/8.86/-7.76,
+  9.32/-6.42/9.42/-7.97,
+  9.58/-6.42/10.14/-7.76,
+  9.82/-6.42/9.24/-7.76,
+  10.08/-6.42/9.88/-7.97,
+  10.34/-6.42/10.50/-7.76,
+  10.58/-6.42/9.76/-7.97,
+  10.84/-6.42/10.34/-7.97,
+  11.10/-6.42/10.78/-7.76
+} {
+  \draw[draw=ink!68,line width=.5pt] (\sx,\sy) -- (\tx,\ty);
+  \fill[ink!85] (\sx,\sy) circle (1.05pt);
+  \draw[draw=ink!80,fill=hostwash,line width=.48pt] (\tx,\ty) circle (.066);
+  \draw[draw=ink!80,line width=.45pt] (\tx-.066,\ty) -- (\tx+.066,\ty)
+    (\tx,\ty-.066) -- (\tx,\ty+.066);
+}
+\node[smallnote] at (9.71,-8.98) {4 Steane blocks $\to$ 1 host};
 
-\node[text=teal] at (7.97,\hostY) {$\lvert T\rangle^{\otimes m}$};
+% Right sub-panel: Logical teleportation circuit
+\def\sourceY{-6.22}
+\def\hostY{-8.14}
 
-\end{scope}
+% Host register wash box (kept below the center "=" bridge at y = -7.12)
+\draw[draw=host!45,fill=hostwash,rounded corners=3.5pt,line width=.55pt]
+  (11.62,-7.44) rectangle (17.46,-8.68);
+\node[register,text=teal] at (11.72,-5.72) {Sources};
+\node[register,text=host] at (11.72,-7.66) {qLDPC host};
+\node[anchor=west,text=teal,font=\fontsize{9.6}{11}\selectfont] at (11.72,\sourceY) {$\ketT^{\otimes m}$};
+\node[anchor=west,text=host,font=\fontsize{9.6}{11}\selectfont] at (11.72,\hostY) {$\ketZero^{\otimes m}$};
+
+% Horizontal wires
+\draw[wire,teal] (12.60,\sourceY) -- (14.42,\sourceY);
+\draw[wire,host,-{Stealth[length=4.2pt]}] (12.60,\hostY) -- (16.58,\hostY);
+\foreach \y/\colour/\labeloffset in {\sourceY/teal/.25,\hostY/host/-.24} {
+  \draw[wire,\colour] (12.88,\y-.10) -- (13.02,\y+.10);
+  \node[smallnote,text=\colour] at (12.95,{\y+\labeloffset}) {$m$};
+}
+
+% Dashed box scoping ONLY the logical CNOT gate, linked to physical hCNOT by "="
+\draw[dashedbox] (13.36,-5.86) rectangle (14.00,-8.52);
+\draw[wire,ink] (13.68,\sourceY) -- (13.68,\hostY);
+\fill[ink] (13.68,\sourceY) circle (2.2pt);
+\draw[wire,ink,fill=hostwash] (13.68,\hostY) circle (.132);
+\draw[wire,ink] (13.548,\hostY) -- (13.812,\hostY)
+  (13.68,\hostY-.132) -- (13.68,\hostY+.132);
+
+% Clean "=" bridge through open mid-channel linking physical hCNOT <-> logical CNOT
+\draw[draw=host!75,dashed,line width=.72pt] (11.24,-7.12) -- (13.36,-7.12);
+\node[fill=white,inner xsep=3.5pt,inner ysep=1pt,text=host,
+      font=\sffamily\bfseries\fontsize{13}{13}\selectfont] at (12.30,-7.12) {$=$};
+
+% X readout and Pauli-frame update
+\node[gate,minimum width=.70cm] (measure) at (14.76,\sourceY) {$M_X$};
+\node[gate,minimum width=1.34cm,font=\sffamily\fontsize{8.6}{10}\selectfont] (frame)
+  at (15.52,\hostY) {Pauli frame};
+\draw[draw=ink,double=white,double distance=.70pt,line width=.58pt,
+      -{Stealth[length=3.5pt]}] (measure.east) -| (frame.north);
+\node[smallnote,anchor=west] at (15.68,-6.98) {$s_1,\ldots,s_m$};
+
+\node[text=teal,font=\fontsize{9.6}{11}\selectfont] at (17.04,\hostY) {$\ketT^{\otimes m}$};
+\node[smallnote] at (14.54,-8.98)
+  {Logical teleportation (e.g., Half-Gross)};
+
 \end{tikzpicture}
 \end{document}

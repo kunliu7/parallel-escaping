@@ -1,0 +1,9 @@
+{
+  "design": "full8_1-forward-none",
+  "policy": "zero physical parities",
+  "cohorts": 12,
+  "shots": 67108864,
+  "first_seed": 98122107,
+  "proposal": 0.001,
+  "physical_p": 0.001
+}
